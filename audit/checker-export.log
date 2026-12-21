@@ -1,0 +1,9 @@
+Started 2026-12-21 21:31:39Z
+Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
+Solution export SHA256: 1FA7FB8FC0E9A411D12F785B15708FAA2EDD7E1FE3C44F4AA5F57B2C30206071
+Challenge export SHA256: 88CD717C25D688511B53748AE214430C801FB1D21EFD7C8549D6097DE1D2D7AF
+Command: leanchecker --from-export .work/Solution.ndjson
+Lean default kernel accepts the solution
+Exit code: 0
+Peak committed memory in job: 775.75 MiB
+Ended 2026-12-21 21:33:45Z

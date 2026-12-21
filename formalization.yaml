@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "ArithmeticTensorCore — simultaneous local rank bounds at a tensor cut"
+  description: >-
+    For a matrix over a number field, low-rank approximations in several finite
+    completions force a lower bound on a product of archimedean and finite entry
+    bounds. Each missing rank costs one power of the relative error radius.
+    A weighted shared label admits a sharper inequality with the exact
+    archimedean determinant. The library also proves the cut-rank laws for sums,
+    tensor products and linear maps, and evaluates rectangular integrals for the
+    logarithmic radial measure.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT", "math.RA"]
+  msc2020: ["11G50", "15A15", "15A69"]
+
+sources:
+  - title: "Arithmetic tensor geometry"
+    type: paper
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+    location: "Section 2, Theorem 2.1, pp. 6–7. Section 3.1, pp. 7–8. Section 16, pp. 75–85, especially (16.4), Theorem 16.5 and Corollary 16.8."
+    relationship: adapts
+    note: >-
+      The fixed-cut minor argument motivates the finite-place rank deficit.
+      This development uses separate matrices over actual completions and
+      a direct product formula. It makes different finite, non-asymptotic claims.
+    author_endorsement: not-contacted
+  - title: "Simultaneous adelic comparison and arithmetic tensor geometry"
+    type: paper
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf"
+    location: "Section 8.1, Definition 8.1 and Theorem 8.2, pp. 82–83. Section 10, Definition 10.2, Theorem 10.3 and Definition 10.5, pp. 97–98."
+    relationship: adapts
+    note: "Only the rescaled radial integrals of rectangular windows are used. The local limit system and its probes are outside the scope."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md"
+    relationship: independent
+    note: "Upstream scope reference. This library imports no OAI modules."
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks"
+    relationship: independent
+    note: "BlockDiagRank and KroneckerRank state the same rank identities as two supporting lemmas. Here both use explicit rectangular factorizations and minors."
+  - id: "https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/HEAD/lean"
+    relationship: independent
+    note: "Includes conditional transfer statements. The present estimates start with entry bounds on the target and local errors."
+  - id: "https://github.com/ItoMasaki/ArithmeticTensorGeometry"
+    relationship: independent
+    note: "Includes finite calculations and checks of spectral certificates. Our central comparisons concern arbitrary number fields."
+  - id: "https://github.com/Hatakuwatsuki/lean-two-error-rank"
+    relationship: independent
+    note: "Parallel work on the dyadic two-error rank theorem. The present results use separate nonarchimedean approximations and do not claim that theorem."
+  - id: "https://github.com/tonerio/adelic_tensor_capacity"
+    relationship: independent
+    note: "Related scalar and finite comparisons. Here the determinant estimate and the product formula are derived for actual matrices over a number field."
+  - id: "https://github.com/kitdev-ai/tensor-spectrum-lean"
+    relationship: independent
+    note: "There is mathematical overlap in elementary flattening rules. The present library works directly with matrices and arithmetic places."
+
+status:
+  scope: >-
+    One fixed cut represented by a finite rectangular matrix over a number field.
+    The compared results concern simultaneous rank defects and diagonal labels
+    with nonzero coefficients. The library also treats exact ranks of repeated
+    blocks, scalar extension, network certificates, positive-radius prices,
+    degree-normalized binary size and radial rectangles. It does not construct a full spectral system, prove
+    asymptotic transfer, treat a Frobenius-norm error or construct limit probes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: ATG.simultaneous
+      file: Solution.lean
+      sorry_count: 0
+    - declaration: ATG.sharedCapacity
+      file: Solution.lean
+      sorry_count: 0
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake, source inspection and local kernel checks on Windows."
+      prompting_notes: "A human specified the priority, isolation boundaries, references and verification requirements. The agent selected the finite comparison and wrote the formal proofs and tests."
+      cost:
+        wall_time: "One interactive session. No time-based equivalence claimed."
+        spend_usd: "not tracked"
+        hardware: "Local Windows host and hosted model inference"
+  notes: "Haozun Huang specified the direction and is the responsible maintainer. OpenAI Codex generated the Lean development and ran local verification."
+
+fidelity:
+  divergences: >-
+    The simultaneous bound uses a maximal minor and a factorial entrywise
+    estimate at infinity. It does not give the sharp Frobenius estimate of
+    Theorem 2.1. Products use Mathlib's finite absolute values and infinite
+    multiplicities. The separate logarithmic bound in normalized_defect divides
+    by the field degree to express costs in bits. The capacity example
+    permits nonzero label coefficients. The frequency ratio encoding of
+    relative precision is a separate change of variables.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Automated formal and source checks only. No independent human review or Palomar decision is claimed."
+
+alignment:
+  namespace: "ATG"
+  statements:
+    - source: "P19, Theorem 2.1 (p. 6) and (16.4) (p. 78), with the fixed-cut setting of Corollary 16.8 (p. 85)"
+      lean: "ATG.simultaneous"
+      module: "Solution"
+      status: "adapted"
+      note: "A finite adelic estimate using entry bounds and arbitrary local models."
+    - source: "P19, shared-index block immediately before Theorem 2.1 (p. 6), and the proof of Theorem 16.5 (p. 81)"
+      lean: "ATG.sharedCapacity"
+      module: "Solution"
+      status: "adapted"
+      note: "Exact determinant for a weighted diagonal with through-dimension bounds."

@@ -1,0 +1,7 @@
+"UTC","Key","HTTP","SHA256","URL"
+"2026-12-21 21:42:33Z","arxivTax","200","3b339cf140a914c50bab39b1c44df2437ce3984bd09bb2150fcb0edd60eda776","https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/taxonomies/arxiv-categories.json"
+"2026-12-21 21:42:33Z","mscTax","200","b4de69f1f562da01e0f4580cecc0ab36098f5297bb7cdd669c8ec3b0d3606060","https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/taxonomies/msc2020-codes.json"
+"2026-12-21 21:42:34Z","v04Latest","200","22bd0b61631535fc68efbdf01e3013362437673ac836d721dfbdf80773244ec3","https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json"
+"2026-12-21 21:42:35Z","policyPinned","200","5e61c9cd917b1059c38dc6ea2ae0f36bfff48d246ddd6c90a72a11b517119d94","https://raw.githubusercontent.com/PalomarRegistry/PalomarPolicy/e82841006f41e7f9d7504869134b7989e3a73d07/CONTRIBUTING.md"
+"2026-12-21 21:42:36Z","render","200","1976b8dc7cd357fba6d7d316175f3f5109edb0bfb5a19367b2d6d11de9fb3798","https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/verso-toolchains.json"
+"2026-12-21 21:43:22Z","schema","200","25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce","https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json"

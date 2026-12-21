@@ -1,0 +1,18 @@
+Started 2026-12-21 21:26:42Z
+Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
+Solution export SHA256: 1FA7FB8FC0E9A411D12F785B15708FAA2EDD7E1FE3C44F4AA5F57B2C30206071
+Challenge export SHA256: 88CD717C25D688511B53748AE214430C801FB1D21EFD7C8549D6097DE1D2D7AF
+C:\Software\Git\cmd\git.exe
+C:\Software\Git\usr\bin\env.exe
+C:\Users\xep\project\AImath\.local\lean-4.36.0-windows\bin\nanoda_bin.exe
+C:\Users\xep\project\AImath\.local\lean-4.36.0-windows\bin\leanchecker.exe
+Command: lake comparator --inadvisably-no-sandbox --challenge-from-export .work/Challenge.ndjson --solution-from-export .work/Solution.ndjson
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit code: 0
+Peak committed memory in job: 1881.83 MiB
+Ended 2026-12-21 21:29:46Z

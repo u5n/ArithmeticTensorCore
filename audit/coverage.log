@@ -1,0 +1,7 @@
+PASS AxiomAudit.lean 81 explicit declarations, directives and results matched
+PASS ChallengeAudit.lean 14 explicit declarations, directives and results matched
+PASS ImportCheck.lean 18 explicit declarations, directives and results matched
+PASS 14 Challenge declaration line references
+PASS 113 explicit declarations checked in total, allowed axioms only
+PASS separate Lake project, consumer file hash and output match
+PASS strict build, matching proof export hashes in all three successful replay logs

@@ -1,0 +1,77 @@
+Started 2026-12-21 21:37:09Z
+Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
+Command: lake --wfail lean ImportCheck.lean
+ArithmeticTensorCore.rank_directSum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} [Field K] {I : Type u_2} {J : Type u_3}
+  {U : Type u_4} {V : Type u_5} [Fintype I] [Fintype J] [Fintype U] [Fintype V] (A : Matrix I J K) (B : Matrix U V K) :
+  (fromBlocks A 0 0 B).rank = A.rank + B.rank
+ArithmeticTensorCore.rank_tensor.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} [Field K] {I : Type u_2} {J : Type u_3}
+  {U : Type u_4} {V : Type u_5} [Fintype I] [Fintype J] [Fintype U] [Fintype V] (A : Matrix I J K) (B : Matrix U V K) :
+  (kroneckerMap (fun x1 x2 => x1 * x2) A B).rank = A.rank * B.rank
+ArithmeticTensorCore.rank_restrict_le.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} [Field K] {I : Type u_2} {J : Type u_3}
+  {U : Type u_4} {V : Type u_5} [Fintype I] [Fintype J] [Fintype V] (A : Matrix I J K) (L : Matrix U I K)
+  (R : Matrix J V K) : (ArithmeticTensorCore.restrict A L R).rank ≤ A.rank
+ArithmeticTensorCore.rank_map.{u_1, u_2, u_3, u_6} {K : Type u_1} [Field K] {I : Type u_2} {J : Type u_3} [Fintype I]
+  [Fintype J] {L : Type u_6} [Field L] (f : K →+* L) (A : Matrix I J K) : (A.map ⇑f).rank = A.rank
+ArithmeticTensorCore.rank_budget.{u_1, u_2, u_3} {K : Type u_1} [Field K] [NumberField K] {I : Type u_2} {J : Type u_3}
+  [Fintype I] [Fintype J] (A : Matrix I J K) (S : Finset (FinitePlace K))
+  (Z : (v : FinitePlace K) → Matrix I J (CompletionAt v)) (B : InfinitePlace K → ℝ) (H δ : FinitePlace K → ℝ)
+  (ha : ∀ (w : InfinitePlace K) (x : I) (y : J), w (A x y) ≤ B w) (hint : ∀ v ∉ S, ∀ (x : I) (y : J), v (A x y) ≤ 1)
+  (hr : ∀ v ∈ S, δ v ∈ Set.Icc 0 1) (hb : ∀ v ∈ S, ∀ (x : I) (y : J), v (A x y) ≤ H v)
+  (he : ∀ v ∈ S, ∀ (x : I) (y : J), ‖(FinitePlace.embedding v.maximalIdeal) (A x y) - Z v x y‖ ≤ H v * δ v) :
+  1 ≤ (∏ w, (↑A.rank.factorial * B w ^ A.rank) ^ w.mult) * ∏ v ∈ S, H v ^ A.rank * δ v ^ (A.rank - (Z v).rank)
+ArithmeticTensorCore.normalized_defect.{u_1, u_2, u_3} {K : Type u_1} [Field K] [NumberField K] {I : Type u_2}
+  {J : Type u_3} [Fintype I] [Fintype J] (A : Matrix I J K) (S : Finset (FinitePlace K))
+  (Z : (v : FinitePlace K) → Matrix I J (CompletionAt v)) (δ : FinitePlace K → ℝ)
+  (hint : ∀ v ∉ S, ∀ (x : I) (y : J), v (A x y) ≤ 1) (hr : ∀ v ∈ S, δ v ∈ Set.Ioc 0 1)
+  (he :
+    ∀ v ∈ S, ∀ (x : I) (y : J), ‖(FinitePlace.embedding v.maximalIdeal) (A x y) - Z v x y‖ ≤ finiteScale A v * δ v) :
+  (∑ v ∈ S, ↑(A.rank - (Z v).rank) * Real.logb 2 (δ v)⁻¹) / ↑(Module.finrank ℚ K) ≤
+    Real.logb 2 ↑A.rank.factorial + ↑A.rank * sizeOn A S
+ArithmeticTensorCore.global_defect.{u_1, u_2, u_3} {K : Type u_1} [Field K] [NumberField K] {I : Type u_2}
+  {J : Type u_3} [Fintype I] [Fintype J] (A : Matrix I J K) (S : Finset (FinitePlace K))
+  (Z : (v : FinitePlace K) → Matrix I J (CompletionAt v)) (δ : FinitePlace K → ℝ) (hr : ∀ v ∈ S, δ v ∈ Set.Ioc 0 1)
+  (he :
+    ∀ v ∈ S, ∀ (x : I) (y : J), ‖(FinitePlace.embedding v.maximalIdeal) (A x y) - Z v x y‖ ≤ finiteScale A v * δ v) :
+  (∑ v ∈ S, ↑(A.rank - (Z v).rank) * Real.logb 2 (δ v)⁻¹) / ↑(Module.finrank ℚ K) ≤
+    Real.logb 2 ↑A.rank.factorial + ↑A.rank * binarySize A
+ArithmeticTensorCore.network_bound.{u_1, u_2, u_3, u_5, u_6, u_7, u_8, u_9} {K : Type u_1} [Field K] [NumberField K]
+  {I : Type u_2} {J : Type u_3} {U : Type u_5} {V : Type u_6} {P : Type u_7} {Q : Type u_8} [Fintype U] [Fintype V]
+  [Fintype P] [Fintype Q] [Fintype I] [Fintype J] {A : Matrix I J K} (D : Approximation A) {T : Type u_9} [Fintype T]
+  (t : (v : FinitePlace K) → T → Term (CompletionAt v) I J U V P Q)
+  (he : ∀ v ∈ D.places, D.localModel v = ∑ k, (t v k).eval) :
+  ∑ v ∈ D.places, D.price v (∑ k, (t v k).cost) ≤ D.height A.rank
+ArithmeticTensorCore.weighted_bound.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field K] [NumberField K] {D : Type u_2}
+  {I : Type u_3} {J : Type u_4} [Fintype D] [DecidableEq D] (a : D → K) (ha : ∀ (x : D), a x ≠ 0) {u : I → D}
+  {t : J → D} (hu : Function.Surjective u) (ht : Function.Surjective t) (S : Finset (FinitePlace K))
+  (m : FinitePlace K → ℕ) (L : (v : FinitePlace K) → Matrix I (Fin (m v)) (CompletionAt v))
+  (R : (v : FinitePlace K) → Matrix (Fin (m v)) J (CompletionAt v)) (H δ : FinitePlace K → ℝ)
+  (hint : ∀ v ∉ S, ∀ (x : D), v (a x) ≤ 1) (hr : ∀ v ∈ S, δ v ∈ Set.Icc 0 1) (hH : ∀ v ∈ S, 0 ≤ H v)
+  (hb : ∀ v ∈ S, ∀ (x : D), v (a x) ≤ H v)
+  (he :
+    ∀ v ∈ S,
+      ∀ (x : I) (y : J), ‖(FinitePlace.embedding v.maximalIdeal) (weighted a u t x y) - (L v * R v) x y‖ ≤ H v * δ v) :
+  1 ≤ (∏ w, (∏ x, w (a x)) ^ w.mult) * ∏ v ∈ S, H v ^ Fintype.card D * δ v ^ (Fintype.card D - m v)
+ArithmeticTensorCore.Approximation.capacity_bound.{u_1, u_2, u_3} {K : Type u_1} [Field K] [NumberField K]
+  {I : Type u_2} {J : Type u_3} [Fintype J] {A : Matrix I J K} (D : Approximation A) [Fintype I] :
+  ∑ v ∈ D.places.attach, (D.precisionWindow ↑v ⋯).capacity 1 ↑(A.rank - (D.localModel ↑v).rank) ≤ D.height A.rank
+'_private._unknown.0.Consumer.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.a' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.Consumer.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.product_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.arch_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.tensor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.band_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.support_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.diag_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.identity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Peak committed memory in job: 3568.59 MiB
+Ended 2026-12-21 21:37:52Z

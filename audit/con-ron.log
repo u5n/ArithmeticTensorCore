@@ -1,0 +1,10 @@
+Started 2026-12-21 21:33:46Z
+Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
+Solution export SHA256: 1FA7FB8FC0E9A411D12F785B15708FAA2EDD7E1FE3C44F4AA5F57B2C30206071
+Challenge export SHA256: 88CD717C25D688511B53748AE214430C801FB1D21EFD7C8549D6097DE1D2D7AF
+Command: con-ron .work/Solution.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 59431 declarations (--verified)
+Exit code: 0
+Peak committed memory in job: 1978.82 MiB
+Ended 2026-12-21 21:34:44Z
