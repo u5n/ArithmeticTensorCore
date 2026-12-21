@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the release you used and its exact Git commit."
 title: "ArithmeticTensorCore"
 type: software
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-22"
 authors:
   - given-names: Haozun
@@ -15,3 +15,6 @@ keywords:
   - Mathlib
   - arithmetic tensor geometry
   - adelic comparison
+  - filtered tensor products
+  - Frobenius
+  - monodromy

@@ -1,10 +1,13 @@
 PASS upstream formalization.yaml v0.4 schema, YAML parsed with unique keys
 PASS named authorship, maintenance, citation, ORCID, manual preflight paths and pinned revision
 PASS classification math.NT Number Theory
+PASS classification math.AG Algebraic Geometry
 PASS classification math.RA Rings and Algebras
 PASS classification 11G50 Heights
 PASS classification 15A15 Determinants, permanents, traces, other special matrix functions
 PASS classification 15A69 Multilinear algebra, tensor calculus
+PASS classification 14C25 Algebraic cycles
+PASS classification 14C30 Transcendental methods, Hodge theory (algebro-geometric aspects)
 PASS mathlib https://github.com/leanprover-community/mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 PASS plausible https://github.com/leanprover-community/plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
 PASS LeanSearchClient https://github.com/leanprover-community/LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
@@ -14,18 +17,22 @@ PASS aesop https://github.com/leanprover-community/aesop 66ff77cf0c4c898799e4b94
 PASS Qq https://github.com/leanprover-community/quote4 ff055a2fcc835935e0ae607339b455a5f5896b4b
 PASS batteries https://github.com/leanprover-community/batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
 PASS Cli https://github.com/leanprover/lean4-cli 50810f72af7618bee62fe9800dc26e806c188703
-PASS ArithmeticTensorCore.lean 7 lines 206 bytes
+PASS ArithmeticTensorCore.lean 10 lines 356 bytes
 PASS ArithmeticTensorCore/Adelic.lean 161 lines 7749 bytes
 PASS ArithmeticTensorCore/Cut.lean 180 lines 7916 bytes
 PASS ArithmeticTensorCore/Frequency.lean 142 lines 5545 bytes
+PASS ArithmeticTensorCore/FrobeniusTate.lean 173 lines 7335 bytes
+PASS ArithmeticTensorCore/HodgeComparison.lean 408 lines 16612 bytes
 PASS ArithmeticTensorCore/Local.lean 107 lines 4720 bytes
 PASS ArithmeticTensorCore/Prices.lean 147 lines 6038 bytes
 PASS ArithmeticTensorCore/Size.lean 173 lines 7567 bytes
+PASS ArithmeticTensorCore/SymmetricTrace.lean 117 lines 5564 bytes
 PASS ArithmeticTensorCore/Transfer.lean 145 lines 6453 bytes
-PASS AxiomAudit.lean 107 lines 4460 bytes
-PASS Challenge.lean 295 lines 14320 bytes
-PASS ChallengeAudit.lean 19 lines 493 bytes
-PASS ImportCheck.lean 175 lines 6769 bytes
-PASS Solution.lean 44 lines 1912 bytes
+PASS AxiomAudit.lean 171 lines 7384 bytes
+PASS Challenge.lean 414 lines 20569 bytes
+PASS ChallengeAudit.lean 23 lines 610 bytes
+PASS ImportCheck.lean 602 lines 23289 bytes
+PASS Solution.lean 96 lines 5121 bytes
+PASS TargetTests.lean 176 lines 6992 bytes
 PASS root configuration, resolved revisions, module headers, line limits, imports, source token checks
 These are local checks. Palomar performs its own intake, rendering and review.

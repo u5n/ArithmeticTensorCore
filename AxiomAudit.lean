@@ -7,6 +7,9 @@ import all ArithmeticTensorCore.Prices
 import all ArithmeticTensorCore.Transfer
 import all ArithmeticTensorCore.Frequency
 import all ArithmeticTensorCore.Size
+import all ArithmeticTensorCore.HodgeComparison
+import all ArithmeticTensorCore.FrobeniusTate
+import all ArithmeticTensorCore.SymmetricTrace
 import all Solution
 
 -- Cut
@@ -105,3 +108,64 @@ import all Solution
 -- Solution
 #print axioms ATG.simultaneous
 #print axioms ATG.sharedCapacity
+
+-- HodgeComparison
+#print axioms ArithmeticTensorCore.Hodge.step
+#print axioms ArithmeticTensorCore.Hodge.decreasing
+#print axioms ArithmeticTensorCore.Hodge.Gr
+#print axioms ArithmeticTensorCore.Hodge.coords
+#print axioms ArithmeticTensorCore.Hodge.symbol
+#print axioms ArithmeticTensorCore.Hodge.lift
+#print axioms ArithmeticTensorCore.Hodge.symbol_lift
+#print axioms ArithmeticTensorCore.Hodge.symbol_zero_iff
+#print axioms ArithmeticTensorCore.Hodge.Preserves
+#print axioms ArithmeticTensorCore.Hodge.onStep
+#print axioms ArithmeticTensorCore.Hodge.grMap
+#print axioms ArithmeticTensorCore.Hodge.gr_natural
+#print axioms ArithmeticTensorCore.Hodge.gr_id
+#print axioms ArithmeticTensorCore.Hodge.gr_comp
+#print axioms ArithmeticTensorCore.Hodge.width
+#print axioms ArithmeticTensorCore.Hodge.dim_step
+#print axioms ArithmeticTensorCore.Hodge.jump
+#print axioms ArithmeticTensorCore.Hodge.directSum
+#print axioms ArithmeticTensorCore.Hodge.dual_iff
+#print axioms ArithmeticTensorCore.Hodge.tensorWeight
+#print axioms ArithmeticTensorCore.Hodge.outer
+#print axioms ArithmeticTensorCore.Hodge.tensor_span
+#print axioms ArithmeticTensorCore.Hodge.tracePair
+#print axioms ArithmeticTensorCore.Hodge.contraction
+#print axioms ArithmeticTensorCore.Hodge.column_bound
+#print axioms ArithmeticTensorCore.Hodge.staircase
+#print axioms ArithmeticTensorCore.Hodge.filtered_product
+#print axioms ArithmeticTensorCore.Hodge.filtered_height
+#print axioms ArithmeticTensorCore.Hodge.orbitSpan
+#print axioms ArithmeticTensorCore.Hodge.orbit_relations
+#print axioms ArithmeticTensorCore.Hodge.orbit_bound
+#print axioms ArithmeticTensorCore.Hodge.stepAction
+#print axioms ArithmeticTensorCore.Hodge.filtered_orbit
+
+-- FrobeniusTate
+#print axioms ArithmeticTensorCore.Tate.identify
+#print axioms ArithmeticTensorCore.Tate.Slice
+#print axioms ArithmeticTensorCore.Tate.Slice.eigen
+#print axioms ArithmeticTensorCore.Tate.Slice.lift_section
+#print axioms ArithmeticTensorCore.Tate.Slice.ascend
+#print axioms ArithmeticTensorCore.Tate.Slice.threefold
+#print axioms ArithmeticTensorCore.Tate.tower
+#print axioms ArithmeticTensorCore.Tate.transfer
+#print axioms ArithmeticTensorCore.Tate.fixedSpace
+#print axioms ArithmeticTensorCore.Tate.descend
+#print axioms ArithmeticTensorCore.Tate.image_eq_fixed
+
+-- SymmetricTrace
+#print axioms ArithmeticTensorCore.Frobenius.character
+#print axioms ArithmeticTensorCore.Frobenius.triangle
+#print axioms ArithmeticTensorCore.Frobenius.traceSum
+#print axioms ArithmeticTensorCore.Frobenius.Estimate
+#print axioms ArithmeticTensorCore.Frobenius.cancellation
+#print axioms ArithmeticTensorCore.Frobenius.regular_nonzero
+#print axioms ArithmeticTensorCore.Frobenius.critical_line
+
+#print axioms ATG.filteredCut
+#print axioms ATG.orbitBound
+#print axioms ATG.tateSlice

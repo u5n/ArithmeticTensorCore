@@ -1,7 +1,7 @@
-Started 2026-12-21 21:38:49Z
+Started 2026-12-21 22:56:08Z
 Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
 Separate local Lake project. Reusing exactly the nine resolved git packages in the library manifest.
-Consumer file SHA256: 24EBCD29D1BCF0E65B725A1375923E52559A25FD62F0D5306A9023D02A3E6595
+Consumer file SHA256: 60F42A6B8BB7AD60465D5683C8D0F365EE600AA66D784D305CC6B20E37970692
 name = "IndependentConsumer"
 packagesDir = "../../.lake/packages"
 
@@ -80,6 +80,72 @@ ArithmeticTensorCore.Approximation.capacity_bound.{u_1, u_2, u_3} {K : Type u_1}
 '_private._unknown.0.Consumer.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 '_private._unknown.0.Consumer.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 '_private._unknown.0.Consumer.identity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.I' does not depend on any axioms
+'_private._unknown.0.Consumer.FilterTests.wt' depends on axioms: [propext]
+'_private._unknown.0.Consumer.FilterTests.flat' does not depend on any axioms
+'_private._unknown.0.Consumer.FilterTests.topVec' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.lowVec' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.top_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.dimension_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.graded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.higher_dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.shear_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.graded_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.graded_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.paired_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.tensor_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.contraction_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.cross' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.sharp_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.column_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.flat_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.filteredDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.orbit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.filtered_orbit_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.band_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.FilterTests.height_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.thrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.two_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.lift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.Fib' does not depend on any axioms
+'_private._unknown.0.Consumer.SliceTests.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.pencil_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.dimension_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.cross_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.diagMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.normMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.trace_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.SliceTests.rational_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.square_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.baseCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.pulse_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.nonlinear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.pulse_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.linearFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.rightSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.no_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.analytic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.analytic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.nonzero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.reflection_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.Consumer.TraceTests.centered_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 Exit code: 0
-Peak committed memory in job: 3582.57 MiB
-Ended 2026-12-21 21:39:41Z
+Peak committed memory in job: 3614.18 MiB
+Ended 2026-12-21 22:57:06Z

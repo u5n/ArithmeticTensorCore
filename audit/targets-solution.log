@@ -1,0 +1,25 @@
+Started 2026-12-21 22:54:22Z
+Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
+TargetTests.lean SHA256: EE1DDFCB92FC2B86925283FC84E168D7BF45EAD79DFF051C25038D41B254F01C
+Command: lake --wfail lean TargetTests.lean
+'_private._unknown.0.TargetTests.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.product_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.weight' depends on axioms: [propext]
+'_private._unknown.0.TargetTests.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.I' does not depend on any axioms
+'_private._unknown.0.TargetTests.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.vec' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.TargetTests.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.exact_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.flag' does not depend on any axioms
+'_private._unknown.0.TargetTests.proper_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.TargetTests.lift_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Peak committed memory in job: 3479.97 MiB
+Ended 2026-12-21 22:55:03Z

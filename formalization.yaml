@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "ArithmeticTensorCore — simultaneous local rank bounds at a tensor cut"
+  name: "ArithmeticTensorCore — filtered cuts, period orbits and Frobenius reductions"
   description: >-
     For a matrix over a number field, low-rank approximations in several finite
     completions force a lower bound on a product of archimedean and finite entry
@@ -9,14 +9,18 @@ project:
     A weighted shared label admits a sharper inequality with the exact
     archimedean determinant. The library also proves the cut-rank laws for sums,
     tensor products and linear maps, and evaluates rectangular integrals for the
-    logarithmic radial measure.
+    logarithmic radial measure. A split tensor filtration supplies local rank
+    bounds from weight counts. Equivariant linear relations bound an orbit span.
+    A Frobenius-compatible restriction with suitable multiplicities and lifting
+    data transports divisor surjectivity from a section. Separate conditional
+    results treat signed symmetric-power trace estimates and analytic zeros.
   authors: ["Haozun Huang"]
   responsible_maintainers: ["Haozun Huang"]
   license: "MIT"
 
 classification:
-  arxiv: ["math.NT", "math.RA"]
-  msc2020: ["11G50", "15A15", "15A69"]
+  arxiv: ["math.NT", "math.AG", "math.RA"]
+  msc2020: ["11G50", "15A15", "15A69", "14C25", "14C30"]
 
 sources:
   - title: "Arithmetic tensor geometry"
@@ -39,7 +43,46 @@ sources:
     note: "Only the rescaled radial integrals of rectangular windows are used. The local limit system and its probes are outside the scope."
     author_endorsement: not-contacted
 
+  - type: paper
+    title: "Adelic comparison for tensors and Hodge filtrations"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+    location: "Introduction, p. 2. Theorem A.1, p. 6. Section B6, setup of Theorem B.13, p. 41, and dual flags, p. 51."
+    relationship: adapts
+    note: "Uses integer weights in an adapted basis. The local inequality is a finite rank estimate, independent of probability distributions on tensor functionals."
+    author_endorsement: not-contacted
+  - type: paper
+    title: "Monodromy and algebraic relations among periods"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf"
+    location: "Theorem 5.2(3), p. 30. Theorem 6.1, p. 35, and Theorem 7.3, p. 41."
+    relationship: adapts
+    note: "Uses explicit equivariant linear equations on an orbit. It does not prove that all period relations are equivariant or determine a Galois group."
+    author_endorsement: not-contacted
+  - type: paper
+    title: "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+    location: "Section 1.1, p. 2. Lemma 11.15, p. 974. Definition 11.16, p. 975. Theorem 11.17 and (11.12), pp. 976–978."
+    relationship: adapts
+    note: "A finite two-sign estimate and a conditional analytic implication. Intersection estimates and an analytic transform remain hypotheses."
+    author_endorsement: not-contacted
+  - type: paper
+    title: "The Tate conjecture for divisors in positive characteristic"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+    location: "Section 14, Corollary 14.1, pp. 74–75. The surface input is Theorem 1.1, p. 1."
+    relationship: adapts
+    note: "A reduction for abstract Frobenius blocks. Injective restriction, the divisor lifting criterion and a surface result are inputs. No geometric cohomology is constructed."
+    author_endorsement: not-contacted
+
 related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md"
+    relationship: independent
+    note: "The upstream scope covers surfaces and the elliptic L-function. Its geometric statements are not dependencies of the present reductions."
+  - id: "https://github.com/adamtopaz/tate-conjecture"
+    relationship: independent
+    note: "This related project covers characteristic zero. The present reduction follows the positive-characteristic argument in P38."
   - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md"
     relationship: independent
     note: "Upstream scope reference. This library imports no OAI modules."
@@ -65,11 +108,15 @@ related_formalizations:
 status:
   scope: >-
     One fixed cut represented by a finite rectangular matrix over a number field.
-    The compared results concern simultaneous rank defects and diagonal labels
-    with nonzero coefficients. The library also treats exact ranks of repeated
+    The five compared results concern simultaneous rank defects, diagonal labels
+    with nonzero coefficients, local weight counts, orbit spans and a conditional
+    lifting theorem for divisor classes. The library also treats exact ranks of repeated
     blocks, scalar extension, network certificates, positive-radius prices,
     degree-normalized binary size and radial rectangles. It does not construct a full spectral system, prove
     asymptotic transfer, treat a Frobenius-norm error or construct limit probes.
+    The added results concern split coordinates, linear orbit relations and
+    conditional reduction steps. No period conjecture, Tate conjecture or
+    Riemann hypothesis for an actual L-function is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -80,6 +127,15 @@ status:
     - declaration: ATG.sharedCapacity
       file: Solution.lean
       sorry_count: 0
+    - declaration: ATG.filteredCut
+      file: Solution.lean
+      sorry_count: 0
+    - declaration: ATG.orbitBound
+      file: Solution.lean
+      sorry_count: 0
+    - declaration: ATG.tateSlice
+      file: Solution.lean
+      sorry_count: 0
 
 automation:
   methods:
@@ -87,12 +143,12 @@ automation:
       models: ["GPT-6"]
       framework: "OpenAI Codex"
       tool_setup: "Lean 4.36.0, Mathlib, Lake, source inspection and local kernel checks on Windows."
-      prompting_notes: "A human specified the priority, isolation boundaries, references and verification requirements. The agent selected the finite comparison and wrote the formal proofs and tests."
+      prompting_notes: "A human specified the priority, isolation boundaries, references and verification requirements. The agent selected finite and conditional statements, wrote the formal proofs, examples and documentation, and checked local evidence."
       cost:
-        wall_time: "One interactive session. No time-based equivalence claimed."
+        wall_time: "Interactive development across releases. No time-based equivalence claimed."
         spend_usd: "not tracked"
         hardware: "Local Windows host and hosted model inference"
-  notes: "Haozun Huang specified the direction and is the responsible maintainer. OpenAI Codex generated the Lean development and ran local verification."
+  notes: "Haozun Huang specified the direction and is the responsible maintainer. OpenAI Codex generated the Lean development and accompanying paper draft and ran local verification."
 
 fidelity:
   divergences: >-
@@ -102,7 +158,10 @@ fidelity:
     multiplicities. The separate logarithmic bound in normalized_defect divides
     by the field degree to express costs in bits. The capacity example
     permits nonzero label coefficients. The frequency ratio encoding of
-    relative precision is a separate change of variables.
+    relative precision is a separate change of variables. In the added
+    comparisons, finite adapted frames, equivariance and geometric inputs
+    are explicit. The local and analytic inputs for trace cancellation are
+    hypotheses. No conclusion identifies an actual cohomology group or L-function.
 
 review:
   status: "self-assessed"
@@ -122,3 +181,18 @@ alignment:
       module: "Solution"
       status: "adapted"
       note: "Exact determinant for a weighted diagonal with through-dimension bounds."
+    - source: "P20, Theorem A.1(3), p. 6, and section B6, p. 41"
+      lean: "ATG.filteredCut"
+      module: "Solution"
+      status: "adapted"
+      note: "An entrywise rank estimate from a tensor filtration at each finite place."
+    - source: "P21, Theorems 6.1 and 7.3, pp. 35 and 41"
+      lean: "ATG.orbitBound"
+      module: "Solution"
+      status: "adapted"
+      note: "A rank-nullity bound for equivariant tests vanishing at one point."
+    - source: "P38, Corollary 14.1, pp. 74–75"
+      lean: "ATG.tateSlice"
+      module: "Solution"
+      status: "adapted"
+      note: "A conditional lifting argument on the selected Frobenius blocks."

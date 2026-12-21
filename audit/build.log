@@ -1,9 +1,12 @@
-Started 2026-12-21 21:36:17Z
+Started 2026-12-21 22:31:38Z
 Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
 Command: lake --wfail build
-✔ [7106/7116] Built ArithmeticTensorCore.Size (12s)
-✔ [7114/7116] Built ArithmeticTensorCore (13s)
-Build completed successfully (7116 jobs).
+✔ [7097/7122] Built ArithmeticTensorCore.FrobeniusTate (9.8s)
+✔ [7112/7128] Built Challenge (13s)
+✔ [7115/7128] Built Solution (13s)
+✔ [7124/7128] Built ArithmeticTensorCore.SymmetricTrace (13s)
+✔ [7126/7128] Built ArithmeticTensorCore (13s)
+Build completed successfully (7128 jobs).
 Exit code: 0
-Peak committed memory in job: 3570.65 MiB
-Ended 2026-12-21 21:37:07Z
+Peak committed memory in job: 3599.39 MiB
+Ended 2026-12-21 22:33:06Z

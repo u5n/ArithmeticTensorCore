@@ -1,4 +1,4 @@
-Started 2026-12-21 21:37:53Z
+Started 2026-12-21 22:33:59Z
 Windows, LEAN_NUM_THREADS=1, local job memory limit 4608 MiB
 Command: lake --wfail lean AxiomAudit.lean
 'ArithmeticTensorCore.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -88,6 +88,60 @@ Command: lake --wfail lean AxiomAudit.lean
 'ArithmeticTensorCore.Approximation.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ATG.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ATG.sharedCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.step' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.decreasing' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.Gr' does not depend on any axioms
+'ArithmeticTensorCore.Hodge.coords' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.symbol' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.lift' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.symbol_lift' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.symbol_zero_iff' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.Preserves' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.onStep' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.grMap' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.gr_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.gr_id' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.gr_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.dim_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.directSum' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.tensorWeight' does not depend on any axioms
+'ArithmeticTensorCore.Hodge.outer' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.tensor_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.filtered_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.filtered_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.orbitSpan' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.orbit_relations' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Hodge.stepAction' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Hodge.filtered_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Tate.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Tate.Slice' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.Slice.eigen' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.Slice.lift_section' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.Slice.ascend' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.Slice.threefold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Tate.tower' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Tate.fixedSpace' depends on axioms: [propext, Quot.sound]
+'ArithmeticTensorCore.Tate.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Tate.image_eq_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.traceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.Estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.regular_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticTensorCore.Frobenius.critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.filteredCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.orbitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.tateSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
 Exit code: 0
-Peak committed memory in job: 3546.78 MiB
-Ended 2026-12-21 21:38:33Z
+Peak committed memory in job: 3548.42 MiB
+Ended 2026-12-21 22:34:36Z

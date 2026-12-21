@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=9mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.90]{inconsolata}
+\usepackage{microtype,booktabs,array,tabularx}
+\usepackage{xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{192C42}
+\definecolor{sea}{HTML}{006663}
+\definecolor{muted}{HTML}{466073}
+\definecolor{mist}{HTML}{E9F4F2}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={ArithmeticTensorCore. Filtered cuts and Frobenius reductions in Lean 4},
+ pdfauthor={Haozun Huang},pdfsubject={Formalized mathematics and reusable verification artifacts}}
+\urlstyle{tt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{ArithmeticTensorCore}}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{muted}Haozun Huang \quad\textbar\quad Lean 4.36.0 \quad\textbar\quad Artifact 0.2.0}
+\fancyfoot[R]{\small\color{sea}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\newcommand{\topic}[1]{\newpage\section{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\code}[1]{{\ttfamily\color{sea}\detokenize{#1}}}
+\newcommand{\entry}[1]{\par\medskip\noindent{\color{sea}\rule{1.2em}{1.5pt}}\hspace{.65em}{\small #1}\par}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\size}{\operatorname{size}_2}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\paperlink}[2]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/#1/paper.pdf}{\emph{#2}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\renewcommand{\proofname}{Proof}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyspacing}[1]{\renewcommand{\baselinestretch}{#1}\normalsize}
+\setlength{\parskip}{4.8pt plus .8pt minus .5pt}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=1.6em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.17}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}\bodyspacing{1.065}
+{\color{sea}\small\bfseries FORMALIZED MATHEMATICS \quad / \quad TOOL PAPER \hfill DECEMBER 2026}\par
+{\color{sea}\rule{\linewidth}{1.05pt}}\par
+\vspace{5pt}
+{\fontsize{29}{33}\selectfont\bfseries\color{ink} ArithmeticTensorCore\par}
+{\fontsize{19}{23}\selectfont\color{ink} Filtered cuts and Frobenius reductions in Lean 4\par}
+\vspace{6pt}
+{\large Haozun Huang}\hspace{.8em}
+{\small\href{https://orcid.org/0009-0001-3656-0400}{ORCID 0009-0001-3656-0400}}\par
+\vspace{5pt}
+\textbf{Abstract.}
+How accurately can local matrices of prescribed support approximate a single matrix over a number field? We give an importable Lean 4 library that derives an obstruction from a global minor. An integer filtration on each tensor factor turns the obstruction into a bound involving only weight counts and entrywise errors. We prove the key support estimate twice, by decomposing the matrix and by extracting a matching from a determinant. The same library provides functorial associated graded maps, a bound on period orbit spans, and conditional reductions for divisor classes and symmetric-power traces. Rational and complex examples test the hypotheses and exhibit sharp cases. We describe two verification units, one comparing five independently stated targets and another replaying the dependency closure of the public interface. The geometric lifting criterion and the analytic transform needed for applications remain explicit inputs.
+
+\medskip
+{\small\textbf{Keywords}\quad Lean 4, formalization, tensor filtration, number fields, Frobenius, proof replay}
+
+\sub{A small obstruction from a global minor}
+Take $A=I_2$ over $\Q$. At every place above $2$, ask for an approximation whose second row is zero. If the relative radius is $\abs{2}_v^2$, the general determinant bound would give
+\[
+  1\ \le\ 2!\prod_{v\mid 2}\abs{2}_v^2
+    \ =\ 2\cdot\left(\tfrac12\right)^2\ =\ \tfrac12.
+\]
+The contradiction is elementary here. Its formal proof works for a family of unrelated local models, without first factoring or computing their ranks. For a larger matrix the same argument can use a different weight cut at each place.
+
+\panel{\textbf{Entry point.} A client writes \code{import ArithmeticTensorCore}. The ten modules depend on Mathlib. The comparison specification, alternative proof and audit drivers are separate. Sections 1--6 cover the comparison and period orbits. Sections 7--10 isolate two conditional Frobenius arguments. Section 11 describes the checks.}
+
+The artifact addresses two questions. Which geometric data suffice for a finite deduction? Can a reader recover that deduction as a theorem in another Lean project? Throughout, manuscript numbers identify sources of arguments. The exact Lean statements and their departures from those arguments are indexed in \code{ANCHORS.md}.
+
+
+\topic{One minor at every place}
+
+Let $K$ be a number field, $I,J$ finite types, $A\in K^{I\times J}$ and $n=\rk A$. A tensor enters after grouping its indices along a fixed cut. At each $v$ in a finite set $S$ of finite places, choose a model $Z_v\in K_v^{I\times J}$. We normalize absolute values by the product formula and write $m_w$ for the multiplicity of an infinite place, one for real and two for complex places.
+
+Suppose that $\abs{A_{ij}}_w\le B_w$ at infinity, that $\abs{A_{ij}}_v\le 1$ at finite places outside $S$, and that for $v\in S$
+\[
+ \abs{A_{ij}}_v\le H_v,\qquad
+ \norm{\iota_v(A_{ij})-Z_{v,ij}}\le H_v\delta_v,\qquad
+ 0\le\delta_v\le 1 .
+\]
+Here $\iota_v$ is the canonical embedding in the completion. We write $(a-b)_+$ for truncated subtraction of natural numbers.
+
+\begin{theorem}[Simultaneous defect]\label{thm:prod}
+With this data,
+\begin{equation}\label{eq:prod}
+ 1\le
+ \prod_{w\mid\infty}(n!\, B_w^n)^{m_w}
+ \prod_{v\in S}H_v^n\delta_v^{(n-\rk Z_v)_+}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose a nonzero minor of order $n$ by selecting independent rows and then independent columns. Denote its determinant by $D$. The same row and column maps are used at every place. At each infinite place the permutation formula and triangle inequality bound $\abs{D}_w$ by $n!\,B_w^n$. Integrality gives $\abs{D}_v\le1$ at omitted finite places.
+
+Fix $v\in S$ and write the restricted matrix as $Z+E$. The ultrametric triangle inequality bounds the entries of $Z$ by $H_v$. Expand the determinant by multilinearity in the rows. If a mixed determinant is nonzero, its rows are independent. Its subset of rows from $Z$ is therefore independent and has cardinality at most $\rk Z_v$. At least $(n-\rk Z_v)_+$ error rows remain. Each contributes a factor $\delta_v$ in addition to its row bound. The ultrametric inequality takes the maximum both over permutations and over mixed determinants. Thus the finite factor in \eqref{eq:prod} bounds $\abs D_v$. Apply the product formula to $D$.
+\end{proof}
+
+\sub{Where the formal work lies}
+The local lemma permits distinct scales $b_i$ for the rows. Its right side is $(\prod_i b_i)\delta^{(n-\rk Z)_+}$. For the rectangular theorem, restricting $Z_v$ can only decrease rank. Larger exponents give smaller powers on the closed interval $[0,1]$. The code uses this order direction explicitly. It also admits rank zero, empty formats and $\delta_v=0$, with the usual natural-power convention $0^0=1$.
+
+In Lean, a minor is indexed by two maps from \code{Fin n}. Selecting spanning independent rows gives the first map. Performing row selection again on the transpose gives the second. This choice avoids ordering a pair of arbitrary finite types and supplies the same index type on both sides of the determinant. The embedding into a completion can then be applied to the selected entries without choosing a new basis.
+
+The proof adapts the minor argument of \cite[Thm.~2.1, p.~6]{p19}. The factorial is the cost of entrywise archimedean control. A distinguished complex error and its singular-value estimate do not occur in this statement.
+
+\entry{Lean declarations \code{maximal_minor}, \code{det_rank_defect}, \code{rank_budget} and \code{ATG.simultaneous}.}
+
+\topic{Heights, labels and local costs}
+
+\sub{Recovering the scales from the entries}
+Let $d=[K:\Q]$. Take $H_v$ to be the maximum of $1$ and the finite-place magnitudes of the entries of $A$. Take $B$ to be the maximum of $1$ and their magnitudes over all infinite places. The degree-normalized binary size, adapted from \cite[(16.4), p.~78]{p19}, is
+\[
+  \size(A)=\log_2 B+\frac1d\sum_{v\ \mathrm{finite}}\log_2 H_v .
+\]
+The support is finite. Each entry has only finitely many denominator places and there are finitely many entries. In particular one takes a union of supports before summing, so a place shared by several entries is charged once.
+
+\begin{theorem}[Canonical height bound]\label{thm:height}
+Given any finite sample $S$, assume the error bound of Theorem~\ref{thm:prod} with these scales and $0<\delta_v\le1$. Then
+\begin{equation}\label{eq:bits}
+ \frac1d \sum_{v\in S}(n-\rk Z_v)_+\,\log_2(\delta_v^{-1})
+ \le \log_2(n!)+n\,\size(A).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Enlarge $S$ by the missing denominator places. At each added place use the zero matrix and radius one. Its error is bounded by $H_v$ and its logarithmic contribution to the left is zero. Take binary logarithms in \eqref{eq:prod}, use $\sum_w m_w=d$ and divide by $d$. Removing the added zero terms gives the assertion.
+\end{proof}
+
+\sub{An exact determinant changes the answer}
+A weighted shared label has matrix $\operatorname{diag}(a_i)$ with all $a_i\ne0$. A local factorization through $m_v$ coordinates bounds the local rank by $m_v$. Now the infinite factor is exactly $\prod_w(\prod_i\abs{a_i}_w)^{m_w}$. For $A=\operatorname{diag}(1,2)$ over $\Q$, keeping its first coordinate gives $m_v=1$ and radius $\abs2_v$ above $2$. The determinant contributes $2$, and the product of the finite factors is $1/2$. Equality holds. With squared radii the right side would be $1/2$. No such factorization can meet those tolerances.
+
+\sub{Two further ways to specify a cost}
+If the local model is a sum of linear restrictions of $P_t\otimes Q_t$, the rank is at most $\sum_t\rk(P_t)\rk(Q_t)$. The proof factors each term and applies rank subadditivity. Separately, on the radial band $[l,ql]$, the rectangular capacity from \cite[Def.~10.2 and 10.5]{p33} is $\omega e\log q$ for $l>0$, $q\ge1$ and $e\ge0$. Choosing $q=\delta_v^{-1}$ writes a natural-log price as an integral. This change of variables needs no limiting probe construction.
+
+\entry{Lean declarations \code{global_defect}, \code{ATG.sharedCapacity}, \code{network_bound} and \code{Window.band_capacity}.}
+
+
+\topic{A concrete associated graded functor}
+
+Fix a field $k$, a finite set $I$ and integer weights $w\colon I\to\Z$. Regard $k^I$ as a space already expressed in an adapted basis. The last step containing the $i$th basis vector is $w_i$. We use this convention throughout, including for negative weights. It gives a decreasing filtration and a width function
+\[
+ F^p_w=\{x\in k^I:\ w_i<p\ \Rightarrow\ x_i=0\},\qquad
+ N_w(p)=\#\{i\in I:\ p\le w_i\}.
+\]
+The construction records the flag data used in \cite[Sec.~B6, p.~41]{p20} and \cite[Thm.~5.2, p.~30]{p21}. It does not produce a rational splitting of a Hodge structure.
+
+\sub{An explicit model for a quotient}
+The definition \code{step} constructs a submodule by proving stability of each vanishing constraint under addition and scalar multiplication. Restricting a vector to its surviving coordinates gives a linear equivalence, with inverse extension by zero. Hence $\dim F^p_w=N_w(p)$. Splitting the surviving index subtype into two disjoint pieces gives the exact jump
+\[
+ N_w(p)=N_w(p+1)+\#\{i:w_i=p\}.
+\]
+Equality avoids subtraction in natural-number arguments and works when an entire grade is missing.
+
+Define $\Gr^p_w=k^{\{i:w_i=p\}}$. Let $s_p\colon F^p_w\to\Gr^p_w$ be restriction and $l_p$ extension by zero. The library proves
+\[
+ s_p l_p=\mathrm{id},\qquad s_p x=0\quad\Longleftrightarrow\quad x\in F^{p+1}_w.
+\]
+These two statements realize the quotient in coordinates. They allow a client to reason about an element of a graded piece as an ordinary function. Neither a quotient induction nor a choice of representatives appears in the client proof.
+
+\sub{Maps need only preserve the steps}
+Suppose $f\colon k^I\to k^J$ is linear and $f(F^p_w)\subseteq F^p_u$ for every $p$. We define $\Gr^p f=s'_p f l_p$. Since $x-l_p s_p x\in F^{p+1}_w$, its image lies in $F^{p+1}_u$. Taking symbols yields
+\[
+      (\Gr^p f)s_p=s'_p f.
+\]
+Apply this equality to the chosen lift in a composite. It gives $\Gr^p(g f)=\Gr^p(g)\Gr^p(f)$. The identity law follows directly from $s_p l_p=\mathrm{id}$. Preservation of the next step removes the dependence on a lift.
+
+\begin{example}
+Use weights $(1,0)$ and $f(x_0,x_1)=(x_0+x_1,x_1)$ over $\Q$. The low basis vector acquires a nonzero high component while its symbol in degree zero stays fixed. The test \code{graded_laws} also checks the composite $f^2$. Requiring the splitting itself to be preserved would exclude this map.
+\end{example}
+
+\entry{Lean declarations in \code{Hodge} include \code{coords}, \code{jump}, \code{symbol_zero_iff}, \code{gr_natural} and \code{gr_comp}.}
+
+\topic{Tensor operations and strict contraction}
+
+The weight conventions matter as soon as tensor factors are combined. An index of a direct sum belongs to one of two disjoint sets. Give it the weight in its own summand. The resulting step contains $(x,y)$ precisely when $x$ and $y$ belong to the corresponding steps. In Lean, the array for $(x,y)$ is built by case analysis on \code{Sum}.
+
+\sub{Duality fixes the shift}
+With the coordinate pairing $\langle y,x\rangle=\sum_i y_i x_i$, the dual uses weights $-w_i$. The exact annihilator identity is
+\[
+ y\in F^p_{-w}
+ \quad\Longleftrightarrow\quad
+ \langle y,x\rangle=0\quad\text{for every }x\in F^{1-p}_w .
+\]
+For the forward implication, every summand vanishes. Conversely, if $-w_i<p$ then $w_i\ge1-p$, so the $i$th unit vector tests the coefficient $y_i$. The shift by one is forced by the strict inequality and integrality. With weights $(1,0)$, the low coordinate functional kills the high line, as it should at dual degree zero.
+
+\begin{theorem}[Convolution in adapted coordinates]\label{thm:tensor}
+Give $(i,j)$ weight $(w\boxplus u)_{ij}=w_i+u_j$. In $k^{I\times J}$ one has
+\[
+ F^p_{w\boxplus u}=\Span_k\{x\boxtimes y:q\in\Z,\ x\in F^q_w,\ y\in F^{p-q}_u\},
+ \qquad (x\boxtimes y)_{ij}=x_i y_j .
+\]
+\end{theorem}
+
+\begin{proof}
+If the sum of the weights is below $p$, at least one factor of every displayed generator vanishes there. In the other direction, expand an array in elementary matrices. An entry below the step has zero coefficient. At a surviving entry, choose $q=w_i$. Then $e_i\in F^q_w$ and $e_j\in F^{p-q}_u$, giving a generator for that elementary matrix. The expansion involves a finite sum even though $q$ ranges over all integers.
+\end{proof}
+
+\sub{Strictness without dividing by the dimension}
+Contract the first two factors by
+\[
+ C(a)_j=\sum_{i\in I} a_{(i,i),j},\qquad
+ C\big(F^p_{(w\boxplus(-w))\boxplus u}\big)=F^p_u\quad(I\ne\varnothing).
+\]
+The diagonal cancels the two weights and proves one inclusion. For the reverse, fix a single $i_0\in I$ and place a target vector in the slot $(i_0,i_0)$, leaving all other slots zero. This construction works in characteristics dividing $\#I$. If the index is empty, the contraction has zero image, which explains the nonemptiness hypothesis.
+
+\sub{Why a single slot matters}
+For example, contracting the identity matrix tensored with $y$ would give $(\#I)y$. In characteristic two, two equal diagonal contributions already cancel. The single-slot construction instead gives a preimage of a nonzero target in every characteristic. The consumer uses weights $(1,0)$ and lifts the high basis vector at degree one.
+
+The library implements tensors here by arrays in finite bases. For a client working with an abstract tensor product, an identification with these coordinates is extra data.
+
+\entry{Lean declarations \code{directSum}, \code{dual_iff}, \code{tensor_span}, \code{tracePair} and \code{contraction}.}
+
+\bodyspacing{1.025}
+\topic{The filtered adelic comparison}
+
+Let $Z\in k^{I\times J}$ have support in $F^p_{w\boxplus u}$. In particular the hypothesis can be provided by a sum of generators from Theorem~\ref{thm:tensor}. For any integer $a$ define
+\[
+ R_a=\{i:w_i\ge a\},\qquad C_a=\{j:u_j\ge p-a+1\},\qquad
+ r(a)=\#R_a+\#C_a .
+\]
+Every nonzero entry is in a row from $R_a$ or a column from $C_a$. This converts a filtration statement about vectors into an upper bound on a matrix rank.
+
+\begin{lemma}[Two proofs of the support estimate]\label{lem:stair}
+For every cut $a$, one has $\rk Z\le r(a)$.
+\end{lemma}
+\begin{proof}[Library proof]
+Keep the rows in $R_a$ and zero out the others to obtain $B$. Its column space lies in $F^a_w$, of dimension $\#R_a$. In $Z-B$ the remaining rows have $w_i\le a-1$. Any surviving entry must therefore have $u_j\ge p-a+1$. Apply the same column-space argument to the transpose of $Z-B$ and use rank subadditivity.
+\end{proof}
+\begin{proof}[Specification proof]
+A nonzero maximal minor has a permutation term with nonzero product. It selects $\rk Z$ nonzero entries in distinct rows and distinct columns. Assign each its row label if that row belongs to $R_a$, and its column label otherwise. The map to $R_a\sqcup C_a$ is injective. Count the labels.
+\end{proof}
+
+\begin{theorem}[Filtered comparison]\label{thm:filter}
+Under the respective scale and error hypotheses of Theorems~\ref{thm:prod} and~\ref{thm:height}, suppose $Z_{v,ij}=0$ whenever $w_{v,i}+u_{v,j}<p_v$. Set $r_v=N_{w_v}(a_v)+N_{u_v}(p_v-a_v+1)$ independently at each $v$. Both \eqref{eq:prod} and \eqref{eq:bits} hold with every $\rk Z_v$ replaced by $r_v$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:stair} gives $(n-r_v)_+\le(n-\rk Z_v)_+$. This enlarges the product on the right of \eqref{eq:prod}. For positive radii the logarithms of the reciprocals are nonnegative, so the replacement decreases the left of \eqref{eq:bits}.
+\end{proof}
+
+\begin{example}
+With $w=u=(1,0)$ and $p=a=1$, both counts are one. The matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ has rank two and lies in the required step. Dropping either count breaks the estimate. For $\operatorname{diag}(1,2)$ take $u=(0,0)$ instead and retain only the first coordinate. The counts become one and zero. The general height bound charges the missing rank at every place above $2$.
+\end{example}
+
+\sub{Choosing a threshold}
+For $w=(2,1,0)$, $u=(1,0,-1)$ and $p=2$, sorting the indices displays the support directly. At $a=2$ the first row and the first column cover every permitted entry.
+\[
+ \begin{array}{c|ccc}
+  w\backslash u & 1 & 0 & -1\\ \hline
+  2 & \color{sea}\ast & \color{sea}\ast & 0\\
+  1 & \color{ink}\ast & 0 & 0\\
+  0 & 0 & 0 & 0
+ \end{array}
+ \qquad
+ \begin{array}{rl}
+   a=2 & N_w(2)+N_u(1)=1+1,\\
+   a=0 & N_w(0)+N_u(3)=3+0.
+ \end{array}
+\]
+The stars mark entries allowed to vary. A client can use the better of the two bounds without supplying an optimality certificate.
+
+This finite consequence uses the adapted flags of \cite{p20} and the arithmetic estimate of \cite{p19}. The probability distribution on tensor functionals in Theorem A.1 of \cite{p20} lies outside its scope.
+
+\entry{Lean declarations \code{Hodge.staircase}, \code{filtered_product}, \code{filtered_height} and \code{ATG.filteredCut}.}
+
+
+\bodyspacing{1}
+\topic{Equations on a period orbit}
+
+The period paper \cite[Thm.~6.1 and 7.3]{p21} studies orbit spans and equations on tensor powers. We isolate a linear implication. The user supplies a representation in which the putative period vector and its equations live. Finite-dimensionality is imposed on the source of the equations. The group itself can be infinite.
+
+Let $G$ act on $k$-spaces $V,W$ through representations $\rho,\sigma$. For $x\in V$ write
+\[
+ P_x=\Span_k\{\rho(g)x:g\in G\}.
+\]
+Given a linear map $T\colon V\to W$, suppose
+\[
+ T\rho(g)y=\sigma(g)Ty\qquad(g\in G,\ y\in V),\qquad Tx=0 .
+\]
+Using the dimension of $\im T$ counts independent equations even if the specified equations are redundant.
+
+\begin{theorem}[Orbit bound]\label{thm:orbit}
+One has $P_x\subseteq\ker T$. In finite dimension this gives
+\[
+ \dim\im T+\dim P_x\le\dim V .
+\]
+If $V=k^I$, $\rho$ preserves every $F^p_w$, $x\in F^p_w$ and $T$ is invariant, the induced action on $F^p_w$ satisfies
+\[
+ \dim\im(T|_{F^p_w})+\dim P_x^{\,p}\le N_w(p),
+\]
+where $P_x^{\,p}$ denotes the span formed inside the step.
+\end{theorem}
+\begin{proof}
+Equivariance carries the zero equation at $x$ to every orbit point. The kernel is a subspace and therefore contains the span. Apply rank-nullity. For the second assertion restrict the action and precompose $T$ with the subtype inclusion. Invariance supplies equivariance into the trivial representation. Use the step dimension from Section~3.
+\end{proof}
+
+\sub{A nontrivial action on a proper step}
+Let the permutation group on two letters exchange the first two coordinates of $\Q^3$, fixing the third. Use weights $(1,1,0)$, the vector $x=(1,-1,0)$ and
+\[
+                   T(y_0,y_1,y_2)=(y_0+y_1,y_2).
+\]
+The map is onto $\Q^2$ and kills $x$. A transposition sends $x$ to $-x$. The bound gives dimension at most one, and membership of the nonzero vector $x$ gives equality. In degree one the step is a proper plane, and the restricted test sees only the sum of the first two coordinates. Counting the full rank of $T$ inside the plane would incorrectly exclude $x$.
+
+\sub{Boundary of the statement}
+One cannot remove equivariance. For the coordinate swap on $\Q^2$, projection onto the second coordinate kills the first basis vector but misses its translate. The supplied action and equations in the theorem are essential. Producing them from periods, proving a field-of-definition assertion or identifying a monodromy group requires additional mathematics.
+
+\entry{Lean declarations \code{Hodge.orbit_relations}, \code{Hodge.filtered_orbit} and \code{ATG.orbitBound}. The direct examples are \code{exact_orbit} and \code{proper_flag}.}
+
+\bodyspacing{1.06}
+\topic{Lifting a divisor class from a section}
+
+Corollary 14.1 of \cite[pp.~74--75]{p38} singles out a delicate step for threefolds. Weak Lefschetz supplies an injection on the relevant second cohomology. To lift every divisor of a chosen section, the proof also compares multiplicities. The Lean interface separates what is needed for a particular class from what is needed for the entire section.
+
+Write $c\colon D\to V$ and $s\colon E\to W$ for linear maps over $k$. In the geometric reading, $D,E$ are divisor spaces and $V,W$ the relevant Frobenius blocks. A value of \code{Tate.Slice} supplies an injective linear map $r\colon V\to W$, functions $F,F'$ on the two blocks, a scalar $\lambda$ and the conditions
+\begin{gather}
+ r(Fx)=F'(rx), \qquad F'(se)=\lambda\, se,\label{eq:frob}\\
+ rx=se\ \land\ Fx=\lambda x\quad\Longrightarrow\quad
+ \exists d\in D,\quad cd=x .\label{eq:lift}
+\end{gather}
+The operators are functions because the proof only needs the displayed commutation and eigenvalue equations. This accommodates semilinear operators. The geometric lifting criterion \eqref{eq:lift} carries substantive content and must be supplied.
+
+\begin{lemma}[Detecting the eigenvalue]
+If $rx=se$, then $Fx=\lambda x$. Consequently, surjectivity of $s$ implies surjectivity of $c$.
+\end{lemma}
+\begin{proof}
+Calculate $r(Fx)=F'(se)=\lambda se=r(\lambda x)$. Injectivity yields the eigenvalue equation. For any $x\in V$, surjectivity of $s$ gives $e$ mapping to $rx$. Apply \eqref{eq:lift}.
+\end{proof}
+
+\begin{theorem}[The chosen block]\label{thm:slice}
+Assume also that the blocks are finite-dimensional and $\dim W\le m\le\dim V$. Then $r$ is bijective, both dimensions equal $m$, and every $e\in E$ has a lift $d\in D$ with $r(cd)=se$. With $s$ onto, $c$ is onto as well.
+\end{theorem}
+\begin{proof}
+Injectivity gives $\dim V\le\dim W$. Thus $\im r$ has the dimension of $W$, so it is all of $W$. For any $e$ take a preimage of $se$ by $r$ and apply the preceding calculation. The last assertion uses the lemma directly.
+\end{proof}
+
+\sub{Testing the preimage condition}
+In the direct test take $c(x,y)=x+y$, $s=\mathrm{id}_{\Q}$, $r(x)=2x$ and both operators multiplication by $5$. If $2x=e$ then $(e/2,0)$ is a lift. The test checks that $(1,-1)$ lies in the kernel of $c$ and that the class $7$ on the section lifts. The source cycle map need not be injective.
+
+\sub{What the criterion rules out}
+Take $V=W=k$, $r=s=\mathrm{id}$, $F=F'=\lambda\,\mathrm{id}$ and $c=0$. All dimension and compatibility conditions hold. At $x=e=1$, equation \eqref{eq:lift} would require $0=1$. Thus equality of multiplicities and weak Lefschetz alone cannot imply the cycle conclusion. A geometric proof must explain why a preimage with the required eigenvalue is algebraic.
+
+\entry{Lean declarations \code{Tate.identify}, \code{Slice.eigen}, \code{Slice.lift_section}, \code{Slice.ascend} and \code{ATG.tateSlice}.}
+
+\topic{Pencils, higher dimensions and descent}
+
+\sub{Making the choice of section explicit}
+For an index type $J$, let every $j\in J$ carry its own data from Section~7. In particular $W_j$ may depend on the section. The formal pencil theorem uses
+\[
+ \forall j,\quad m\le\dim V_j,
+ \qquad \neg\big(\forall j,\quad m<\dim W_j\big).
+\]
+The second hypothesis is the numerical consequence needed from the least-common-multiple argument of \cite[p.~74]{p38}. Deriving that consequence from a geometric pencil is outside the interface. If every section cycle map is onto, there exists $j$ for which both dimensions equal $m$, restriction is bijective, every section divisor lifts and $c_j$ is onto. Indeed, choose $j$ with $\dim W_j\le m$ and apply Theorem~\ref{thm:slice}. Empty index types cannot satisfy the second hypothesis.
+
+The finite test uses two possible $W_j$ of dimensions two and one, a one-dimensional $V_j$, and a restriction sending a scalar to the constant vector. The first section cannot satisfy the dimension conclusion. The returned witness must be the second. This tests selection across different target types.
+
+\sub{Two transfers}
+In \code{Tate.tower}, a natural number indexes the ambient dimension. Supply a surjective cycle map at index $2$ and a slice from index $i+1$ to $i$ for every $i\ge2$. Dependent induction propagates surjectivity to every index at least two. The spaces themselves need not have dimensions equal to those indices. The concrete test carries a scalar example to index five.
+
+A second transfer changes coefficient fields. Suppose $c\colon D\to V$ over $k$ is onto and $b\colon B\to X$ over $k'$ satisfies
+\[
+ \dim_k V=\dim_{k'}X,\qquad \dim_k\im c\le\dim_{k'}\im b .
+\]
+Then $\im b=X$. The proof only compares natural numbers and therefore needs no map of coefficient fields. In the geometric application, equality of multiplicities between realizations is external input.
+
+\sub{A weighted norm formula}
+Let $G$ act on $V$ and let $c\colon D\to V$, $b\colon E\to V$ be cycle maps. Suppose $x=be$ is invariant and a pushforward $P\colon E\to D$ satisfies
+\[
+ c(Py)=\sum_{a\in A}\mu_a\,\rho(g_a)(by),\qquad
+       M=\sum_{a\in A}\mu_a\ne0\quad\text{in }k .
+\]
+The finite weights are natural multiplicities cast into the coefficient field. Then $c(M^{-1}Pe)=x$ by invariance. If $\im c$ consists of invariants and $\im b$ contains them, this gives $\im c=V^G$. The inverse of $M$ explains why the argument only gives descent where the degree is invertible.
+
+For the swap of a rational pair, use $b=\mathrm{id}$, $c(t)=(t,t)$ and $P(x,y)=2(x+y)$. The identity and swap each have weight two. Dividing by four recovers every diagonal vector.
+
+\entry{Lean declarations \code{Slice.threefold}, \code{tower}, \code{transfer}, \code{descend} and \code{image_eq_fixed}.}
+
+
+\topic{Symmetric powers and two signed estimates}
+
+The argument in \cite[Lemma~11.15 and (11.12)]{p37} combines arithmetic lower bounds with local upper bounds for two signs. The finite deduction is independent of the method used to construct the intersection data. We describe the normalization precisely because an unsigned upper bound alone would leave one side of the trace uncontrolled.
+
+For unit-circle roots with arguments $\theta$ and $-\theta$, the real symmetric-power character used by the library is
+\[
+ \chi_m(\theta)=\sum_{i=0}^{m}\cos\big((m-2i)\theta\big).
+\]
+It is the real part of the sum over monomials of degree $m$ in the two roots. The definition casts $m$ and $i$ into $\R$ before subtraction. Natural subtraction would discard the negative exponents. The library defines the character by this formula and accepts any natural degree, including $m\ge2$.
+
+For $q=(p,j)$, write $x_q=j\log p$. For a width $h$ and a lag $d$, put
+\[
+ W_q(d)=\log p\,\exp(-x_q/2)\max\{h-\abs{d-x_q},0\}.
+\]
+Given a finite set $S_d$ of pairs and an integer $e\ge0$ of removed invariant lines, define the finite sum
+\[
+ B_m(d)=\sum_{q=(p,j)\in S_d} W_q(d)\big(\chi_m(j\theta_p)-e\big).
+\]
+An application supplies the active good prime powers and their angles. The finite algebra works for arbitrary pairs, so the type does not certify primality or the completeness of the truncation.
+
+\begin{theorem}[Signed estimate]\label{thm:trace}
+Let $A$ be finite. Suppose $\sum_{a\in A}c_{a,q}=\chi_m(j\theta_p)-e$ on $S_d$ and write $X_a=\sum_{q\in S_d}W_q(d)c_{a,q}$. Assume the degree estimates
+\[
+ -L_a\le D_a^+\le C_a-X_a,\qquad
+ -L_a\le D_a^-\le C_a+X_a .
+\]
+Then $\abs{B_m(d)}\le\sum_a(C_a+L_a)$.
+\end{theorem}
+\begin{proof}
+Exchange the two finite sums and use the trace identity to get $B_m(d)=\sum_a X_a$. Eliminating the degrees gives $X_a\le C_a+L_a$ and $-X_a\le C_a+L_a$. The triangle inequality finishes the proof.
+\end{proof}
+
+\sub{A positive symmetric-square example}
+Take one channel, $S_d=\{(2,1)\}$, $m=2$, $\theta_2=0$, $e=0$ and $h=1$. The character equals three. Let $b=(\log2)\exp(-(\log2)/2)$. The pulse lies between zero and $b$, so degree zero for both signs, cost $3b$ and zero loss satisfy the hypotheses uniformly. At $d=\log2$ the sum is strictly positive. This tests a genuine term of degree two while making no claim that the example arises from an elliptic curve.
+
+\entry{Lean definitions \code{Frobenius.character}, \code{triangle}, \code{traceSum}, \code{Estimate} and theorem \code{cancellation}.}
+
+\topic{A conditional zero exclusion}
+
+The analytic step in \cite[Thm.~11.17, pp.~976--978]{p37} motivates a separate interface. The logarithmic derivative $f'/f$ is difficult to use at a hypothetical zero. Lean's division is total. An equation involving a quotient only away from the zeros would need a continuation argument before it could be evaluated there. We use a cross-multiplied identity on an open set instead.
+
+\begin{lemma}[Regular logarithmic derivative]\label{lem:ode}
+Let $U\subseteq\C$ be open and connected, with $f,g$ analytic on $U$. Assume $f'=fg$ throughout $U$ and $f(a)\ne0$ for some $a\in U$. Then $f$ has no zeros in $U$.
+\end{lemma}
+\begin{proof}
+At a hypothetical zero $z$, analyticity on a connected domain and the nonzero value at $a$ imply a finite order $n=\ord_z(f)$. The equation holds on a neighborhood because $U$ is open. The product rule for orders gives
+\[
+        n\le n+\ord_z(g)=\ord_z(fg)=\ord_z(f').
+\]
+At a zero, differentiation gives $\ord_z(f')+1=n$. Thus $n+1\le n$, impossible for finite $n$.
+\end{proof}
+
+The order in Mathlib takes values in the naturals with an added top element. The proof rules out top for $f$ before applying the natural-number contradiction. The function $g$ can have infinite order. The lower bound on the product order still suffices.
+
+\sub{The transform is a hypothesis}
+Let $U=\{z:\Re z>1/2\}$. For each $d\ge0$ suppose Theorem~\ref{thm:trace} applies with total cost and loss bounded by a single constant $C$. Let $f\colon\C\to\C$ be analytic on $U$, nonzero at $2$, with zeros stable under $z\mapsto1-z$. Supply the implication
+\begin{equation}\label{eq:transform}
+ \left(\forall d\ge0,\ \abs{B_m(d)}\le C\right)
+ \Longrightarrow
+ \left(\exists g\text{ analytic on }U,\ \forall z\in U,\ f'(z)=f(z)g(z)\right).
+\end{equation}
+
+\begin{theorem}[Conditional critical line]
+Under these hypotheses, every zero $z$ of $f$ satisfies $\Re z=1/2$.
+\end{theorem}
+\begin{proof}
+The uniform estimate supplies the premise of \eqref{eq:transform}. Apply Lemma~\ref{lem:ode} on the convex right half-plane. If $\Re z<1/2$ and $f(z)=0$, reflection gives a zero in that half-plane. Both strict inequalities are excluded.
+\end{proof}
+
+\sub{Where the argument could fail}
+Taking $f(z)=z-1$ gives an instructive obstruction. Off its zero one can take $g(z)=1/(z-1)$, but the identity cannot hold at $1$ for any finite $g(1)$ because $f'(1)=1$. A bare formula for $f'/f$ on the punctured domain would therefore give too little. In the manuscript argument the nonvanishing transform factor plays a substantive role in supplying regularity.
+
+For the test $f(z)=z-1/2$, use $g(z)=1/(z-1/2)$ directly on $U$. A separate proof checks a zero at $1/2$. The example supplies the consequent of \eqref{eq:transform} without using the bound. It tests the analytic interface, leaving the Laplace transform, continuation, control of poles and arithmetic realization for a specific completed quotient to future work.
+
+\entry{Lean declarations \code{Frobenius.regular_nonzero} and \code{Frobenius.critical_line}.}
+
+
+\bodyspacing{1.035}
+\topic{Verification and reuse}
+
+The Lake package pins Lean 4.36.0 and a Mathlib revision \cite{mathlib}. Its default targets build the public entry point, the specification and the implementation. The latter two modules give the same five names and are elaborated separately. The seven source modules of version 0.1.0 retain their original bytes.
+
+\sub{Two paths through the proofs}
+\code{Challenge.lean} imports only Mathlib. It proves all five targets, with private helpers for the arithmetic and support arguments. \code{Solution.lean} imports the reusable modules. Comparator compares their statements and checks the exported implementation. For the support lemma the proof strategies differ as in Lemma~\ref{lem:stair}. For the orbit bound both use the same short rank-nullity argument. Both files were produced in the same development.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Comparator target} & \textbf{Data a client supplies} & \textbf{Concrete check}\\
+\midrule
+\code{ATG.simultaneous} & A global matrix and local errors & Full rank forced\\
+\code{ATG.sharedCapacity} & A weighted label and local factors & Sharp diagonal\\
+\code{ATG.filteredCut} & Two weight lists per place & Forbidden entry\\
+\code{ATG.orbitBound} & A representation and intertwiner & Orbit dimension one\\
+\code{ATG.tateSlice} & Restriction, multiplicities and lifting & Lift of class seven\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Coverage beyond the five targets}
+The strict build completed with 7,128 Lake jobs, including cached dependencies. The axiom drivers cover 130 explicit library declarations, five Solution statements, 18 Challenge declarations, 82 public-import test declarations and 18 direct-test declarations. All 253 reports use a subset of \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The tests of the new ATG signatures also ran with the alternative import. A separate Lake consumer reused the pinned packages and reproduced the import-test output.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Export replayed} & \textbf{Selected roots} & \textbf{Declarations accepted by con-ron}\\
+\midrule
+Solution, five compared theorems & 5 & 59,519\\
+Library, all explicit public declarations & 127 & 60,337\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The counts include reachable Mathlib dependencies and overlap. Lean's default kernel, NanoDa and con-ron accepted both exports. A streaming reader checked declaration headers in the files by name, including all three private library helpers reached through public declarations. The library run checks proofs but does not compare each library signature against an independent specification.
+
+\panel{\textbf{Trust boundary.} The local Windows comparison disabled Comparator's internal sandbox. The warning is preserved. An isolated Linux run and Palomar's hosted review are separate checks. No registration, editorial acceptance or human proof review is claimed.}
+
+\entry{The commands, digest receipts, limits and diagnostic history are in \code{VERIFICATION.md}.}
+
+\bodyspacing{1.01}
+\topic{Scope and reproducibility}
+
+\sub{Using the artifact}
+A downstream project with the same toolchain can depend on a local checkout. The example below assumes sibling directories. The full manifest pins and the working path-dependency test appear in the release.
+\begin{center}
+\begin{minipage}{.92\textwidth}
+\small
+\begin{verbatim}
+[[require]]
+name = "ArithmeticTensorCore"
+path = "../ArithmeticTensorCore"
+\end{verbatim}
+\vspace{-3pt}
+\begin{verbatim}
+import ArithmeticTensorCore
+open ArithmeticTensorCore
+#check Hodge.filtered_height
+#check Tate.Slice.threefold
+#check Frobenius.critical_line
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+The principal reusable result is the passage from local support to a global height estimate. It uses actual finite completions and makes the filtration part of the hypotheses. The geometric reductions have a different purpose. They identify obligations that a future realization must discharge, in particular the section-selection estimate, the divisor lifting criterion and the analytic transform. The upstream scope statements \cite{upstream} and the search receipts in \code{NOVELTY.md} provide context. Search results alone cannot establish priority.
+
+\sub{Authorship and availability}
+Haozun Huang specified the research direction, constraints and verification goals and is the designated maintainer. OpenAI Codex generated the Lean proofs, tests and this manuscript, and ran the recorded local checks. This is an unsubmitted tool-paper draft. The MIT-licensed software is identified by version 0.2.0, its source manifest and \code{CITATION.cff}. The declaration concordance and PDF hashes accompany the source.
+
+\begingroup
+\small
+\setlength{\parskip}{2pt}
+\renewcommand{\refname}{Sources and software}
+\titleformat{\section}{\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\begin{thebibliography}{P38}
+\setlength{\itemsep}{3pt}
+\bibitem[P19]{p19} OpenAI. \paperlink{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}. December 2026. Theorem 2.1, pp.~6--7, and Section 16, pp.~75--85.
+\bibitem[P20]{p20} OpenAI. \paperlink{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations}. December 2026. Theorem A.1, p.~6, and Section B6, pp.~41 and 51.
+\bibitem[P21]{p21} OpenAI. \paperlink{Monodromy-and-algebraic-relations-among-periods-December-11-2026}{Monodromy and algebraic relations among periods}. December 2026. Theorems 5.2, 6.1 and 7.3, pp.~30, 35 and 41.
+\bibitem[P33]{p33} OpenAI. \paperlink{Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}. December 2026. Sections 8 and 10, pp.~82--83 and 97--98.
+\bibitem[P37]{p37} OpenAI. \paperlink{The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{The Riemann hypothesis for elliptic curves over Q and their symmetric powers}. December 2026. Section 11, pp.~969 and 974--978.
+\bibitem[P38]{p38} OpenAI. \paperlink{The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026}{The Tate conjecture for divisors in positive characteristic}. December 2026. Theorem 1.1, p.~1, and Corollary 14.1, pp.~74--75.
+\bibitem[M]{mathlib} The Mathlib community. \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{Mathlib for Lean 4}, revision \code{fc4f59e577fe}. See the pinned \code{lake-manifest.json} for the full dependency graph.
+\bibitem[O]{upstream} OpenAI. Lean formalization scope reports \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md}{382} and \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md}{386}, revision \code{25d68c071b48}. All six linked preprints use this revision.
+\end{thebibliography}
+\endgroup
+\end{document}

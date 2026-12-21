@@ -1,0 +1,9 @@
+PASS Solution 0BC701E2E37DD798BA053EF43933CD05D740E7679B0D84864DEC70D3B9A2C062
+Matched 5 explicit declaration headers, including 0 private headers
+Axiom declarations in export: Classical.choice, Quot.sound, propext
+PASS Challenge 4C7554CA2BA702E384D874B4433319181AC67D9BC77A9AFC2E1E1F8970F583BE
+Matched 5 explicit declaration headers, including 0 private headers
+Axiom declarations in export: Classical.choice, Quot.sound, propext
+PASS Library 81007656F4CF8A732FE475A2ADD11397C4E16202907DB5D3ED211CD53A3404F5
+Matched 130 explicit declaration headers, including 3 private headers
+Axiom declarations in export: Classical.choice, Quot.sound, propext

@@ -1,7 +1,13 @@
-PASS AxiomAudit.lean 81 explicit declarations, directives and results matched
-PASS ChallengeAudit.lean 14 explicit declarations, directives and results matched
-PASS ImportCheck.lean 18 explicit declarations, directives and results matched
-PASS 14 Challenge declaration line references
-PASS 113 explicit declarations checked in total, allowed axioms only
+PASS AxiomAudit.lean 135 explicit declarations, directives and results matched
+PASS ChallengeAudit.lean 18 explicit declarations, directives and results matched
+PASS ImportCheck.lean 82 explicit declarations, directives and results matched
+PASS TargetTests.lean 18 explicit declarations, directives and results matched
+PASS 18 Challenge declaration line references
+PASS 253 explicit declarations checked in total, allowed axioms only
 PASS separate Lake project, consumer file hash and output match
 PASS strict build, matching proof export hashes in all three successful replay logs
+PASS direct tests of the new ATG declarations in both modules
+PASS proof closure requested for all 127 explicit public library declarations, identical digest in NanoDa, con-ron and Lean receipts
+PASS source passages and tests for 31 new public library theorems and 3 new ATG targets
+PASS all Lean line references in ANCHORS.md
+PASS recorded headers for 130 library declarations and both five-theorem exports

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.NumberTheory.NumberField.ProductFormula
 public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
@@ -9,7 +10,7 @@ public section
 
 /-!
 # Simultaneous approximation at one cut
-The two public results follow the private, Mathlib-only verification.
+The five public results follow the private, Mathlib-only verification.
 -/
 
 open Matrix NumberField Finset
@@ -291,5 +292,123 @@ theorem sharedCapacity (a : D → K) (ha : ∀ x, a x ≠ 0)
     simpa using ((rank_mul_le_left (L v) (R v)).trans (rank_le_card_width _))
   exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (hr v hv).1 (hr v hv).2
     (Nat.sub_le_sub_left hm _)) (pow_nonneg (hH v hv) _)
+
+/-- Counting the entries of a nonzero determinant monomial gives a
+second proof of the filtered rank bound, independent of row splitting. -/
+private theorem supportRank {F : Type*} [Field F] (A : Matrix I J F)
+    (w : I → ℤ) (u : J → ℤ) (p k : ℤ)
+    (h : ∀ i j, w i + u j < p → A i j = 0) :
+    A.rank ≤ Fintype.card {i // k ≤ w i} + Fintype.card {j // p-k+1 ≤ u j} := by
+  classical
+  obtain ⟨i,j,hA⟩ := maximal_minor A
+  have hs : ∃ σ : Equiv.Perm (Fin A.rank), ∀ l, A (i (σ l)) (j l) ≠ 0 := by
+    by_contra! hn
+    apply hA
+    rw [det_apply']
+    apply sum_eq_zero
+    intro σ _
+    obtain ⟨l,hl⟩ := hn σ
+    have hp : (∏ t, (A.submatrix i j) (σ t) t) = 0 :=
+      prod_eq_zero (mem_univ l) hl
+    rw [hp,mul_zero]
+  obtain ⟨σ,hσ⟩ := hs
+  have hc (l) (hl : ¬ k ≤ w (i (σ l))) : p-k+1 ≤ u (j l) := by
+    have ha : ¬ w (i (σ l)) + u (j l) < p := fun e => hσ l (h _ _ e)
+    omega
+  let b : Fin A.rank → {i // k ≤ w i} ⊕ {j // p-k+1 ≤ u j} :=
+    fun l => if a : k ≤ w (i (σ l)) then .inl ⟨_,a⟩ else .inr ⟨_,hc l a⟩
+  have hb : Function.Injective b := by
+    intro x y he
+    by_cases hx : k ≤ w (i (σ x)) <;> by_cases hy : k ≤ w (i (σ y))
+    · simp only [b,dite_eq_left hx,dite_eq_left hy,Sum.inl.injEq] at he
+      exact σ.injective (i.injective (congrArg Subtype.val he))
+    · simp [b,hx,hy] at he
+    · simp [b,hx,hy] at he
+    · simp only [b,dite_eq_right hx,dite_eq_right hy,Sum.inr.injEq] at he
+      exact j.injective (congrArg Subtype.val he)
+  simpa using Fintype.card_le_of_injective b hb
+
+/-- P20 §B6 adapted weights and Theorem A.1(3), finite fixed-cut variant.
+Any integral threshold k splits the eligible rows from the eligible columns.
+The loss in rank is inferred from the zero pattern of the local models. -/
+theorem filteredCut (A : Matrix I J K) (S : Finset (FinitePlace K))
+    (Z : ∀ v : FinitePlace K, Matrix I J (v.maximalIdeal.adicCompletion K))
+    (w : FinitePlace K → I → ℤ) (u : FinitePlace K → J → ℤ)
+    (p k : FinitePlace K → ℤ)
+    (B : InfinitePlace K → ℝ) (H δ : FinitePlace K → ℝ)
+    (ha : ∀ w : InfinitePlace K, ∀ x y, w (A x y) ≤ B w)
+    (hint : ∀ v ∉ S, ∀ x y, v (A x y) ≤ 1)
+    (hr : ∀ v ∈ S, δ v ∈ Set.Icc (0 : ℝ) 1)
+    (hb : ∀ v ∈ S, ∀ x y, v (A x y) ≤ H v)
+    (he : ∀ v ∈ S, ∀ x y,
+      ‖FinitePlace.embedding v.maximalIdeal (A x y) - Z v x y‖ ≤ H v * δ v)
+    (hf : ∀ v ∈ S, ∀ i j, w v i + u v j < p v → Z v i j = 0) :
+    1 ≤ (∏ s : InfinitePlace K, ((A.rank.factorial : ℝ) * B s ^ A.rank) ^ s.mult) *
+      ∏ v ∈ S, H v ^ A.rank *
+        δ v ^ (A.rank - (Fintype.card {i // k v ≤ w v i} +
+          Fintype.card {j // p v-k v+1 ≤ u v j})) := by
+  have hn (a : ℝ) (b : ∀ (_ : I) (_ : J), 0 ≤ a) :
+      0 ≤ a ^ A.rank := by
+    by_cases h0 : A.rank = 0
+    · simp [h0]
+    obtain ⟨i,j,_⟩ := maximal_minor A
+    let r : Fin A.rank := ⟨0,Nat.pos_of_ne_zero h0⟩
+    exact pow_nonneg (b (i r) (j r)) _
+  have hh (v) (hv : v ∈ S) : 0 ≤ H v ^ A.rank :=
+    hn _ (fun i j => ((apply_nonneg v _).trans (hb v hv i j)))
+  refine (simultaneous A S Z B H δ ha hint hr hb he).trans (mul_le_mul_of_nonneg_left ?_ ?_)
+  · refine prod_le_prod₀ (fun v hv => mul_nonneg (hh v hv) (pow_nonneg (hr v hv).1 _)) ?_
+    intro v hv
+    have hz := supportRank (Z v) (w v) (u v) (p v) (k v) (hf v hv)
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (hr v hv).1 (hr v hv).2
+      (Nat.sub_le_sub_left hz _)) (hh v hv)
+  · exact prod_nonneg fun s _ => pow_nonneg (mul_nonneg (Nat.cast_nonneg _)
+      (hn _ (fun i j => ((apply_nonneg s _).trans (ha s i j))))) _
+
+/-- P21 §6 and Theorem 7.3, a linear consequence under an explicit
+equivariance hypothesis. The representation can itself be a tensor power. -/
+theorem orbitBound {F X Y G : Type*} [Field F] [AddCommGroup X] [Module F X]
+    [Module.Finite F X] [AddCommGroup Y] [Module F Y] [Group G]
+    (ρ : G →* Module.End F X) (σ : G →* Module.End F Y)
+    (x : X) (T : X →ₗ[F] Y) (h : ∀ g y, T (ρ g y) = σ g (T y)) (hx : T x = 0) :
+    Module.finrank F (LinearMap.range T) +
+      Module.finrank F (Submodule.span F (Set.range fun g => ρ g x)) ≤ Module.finrank F X := by
+  have ho : Submodule.span F (Set.range fun g => ρ g x) ≤ LinearMap.ker T := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨g,rfl⟩
+    exact LinearMap.mem_ker.mpr ((h g x).trans (by rw [hx, map_zero]))
+  exact (Nat.add_le_add_left (Submodule.finrank_mono ho) _).trans_eq
+    (LinearMap.finrank_range_add_finrank_ker T)
+
+/-- P38, Corollary 14.1, pp. 74–75. Given a selected section, a
+multiplicity sandwich and the geometric criterion for individual classes,
+restriction is bijective, each section divisor lifts, and the upstairs cycle
+map is onto. The spaces are the relevant Frobenius blocks. -/
+theorem tateSlice {F V W U B : Type*} [Field F]
+    [AddCommGroup V] [Module F V] [Module.Finite F V]
+    [AddCommGroup W] [Module F W] [Module.Finite F W]
+    [AddCommGroup U] [Module F U] [AddCommGroup B] [Module F B]
+    (c : U →ₗ[F] V) (s : B →ₗ[F] W) (r : V →ₗ[F] W)
+    (a : F) (f : V → V) (g : W → W) (m : ℕ)
+    (hi : Function.Injective r) (hg : m ≤ Module.finrank F V) (hs : Module.finrank F W ≤ m)
+    (comm : ∀ x, r (f x) = g (r x)) (eig : ∀ e, g (s e) = a • s e)
+    (lift : ∀ x e, r x = s e → f x = a • x → ∃ d, c d = x)
+    (surface : Function.Surjective s) :
+    Function.Bijective r ∧ (∀ e, ∃ d, r (c d) = s e) ∧ Function.Surjective c := by
+  have hdim : Module.finrank F W ≤ Module.finrank F (LinearMap.range r) := by
+    rw [LinearMap.finrank_range_of_inj hi]
+    exact hs.trans hg
+  have hr : Function.Surjective r := LinearMap.range_eq_top.mp
+    (Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _) hdim))
+  have hc : Function.Surjective c := by
+    intro x
+    obtain ⟨e,hx⟩ := surface (r x)
+    refine lift x e hx.symm (hi ?_)
+    rw [comm, map_smul, ← hx, eig]
+  refine ⟨⟨hi,hr⟩,?_,hc⟩
+  intro e
+  obtain ⟨x,hx⟩ := hr (s e)
+  obtain ⟨d,hd⟩ := hc x
+  exact ⟨d,by rw [hd,hx]⟩
 
 end ATG

@@ -17,3 +17,7 @@ import all Challenge
 #print axioms ATG.minor_budget
 #print axioms ATG.simultaneous
 #print axioms ATG.sharedCapacity
+#print axioms ATG.supportRank
+#print axioms ATG.filteredCut
+#print axioms ATG.orbitBound
+#print axioms ATG.tateSlice
