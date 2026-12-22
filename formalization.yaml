@@ -1,15 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "ArithmeticTensorCore — simultaneous local rank bounds at a tensor cut"
+  name: "Simultaneous adelic rank bounds at a fixed tensor cut"
   description: >-
-    For a matrix over a number field, low-rank approximations in several finite
-    completions force a lower bound on a product of archimedean and finite entry
-    bounds. Each missing rank costs one power of the relative error radius.
-    A weighted shared label admits a sharper inequality with the exact
-    archimedean determinant. The library also proves the cut-rank laws for sums,
-    tensor products and linear maps, and evaluates rectangular integrals for the
-    logarithmic radial measure.
+    How accurately can low-rank matrices at several finite places approximate
+    one rectangular matrix over a number field? We bound their combined rank
+    deficits by applying the product formula to a single maximal minor.
+    The target is integral outside the selected places. At each selected
+    place the model may be chosen independently over the completion, and
+    each missing rank contributes one power of the relative entrywise error
+    radius. For a diagonal matrix with nonzero weights, the exact determinant
+    at infinity gives a sharp bound in terms of the local factorization
+    dimensions. Supporting results cover cut ranks, logarithmic heights
+    and integrals over radial rectangles.
   authors: ["Haozun Huang"]
   responsible_maintainers: ["Haozun Huang"]
   license: "MIT"
@@ -40,6 +43,12 @@ sources:
     author_endorsement: not-contacted
 
 related_formalizations:
+  - id: "https://github.com/u5n/ArithmeticTensorCore/tree/79eb2a767e3632ae0081e6d6879387eeb642e39c"
+    relationship: builds-on
+    note: "The 0.1.0 source of this project. This focused submission preserves its Lean files and two theorem signatures and expands the mathematical account."
+  - id: "https://github.com/u5n/ArithmeticTensorCore/tree/b2a73b4b40cf9e72127b32ba71001918d51483c5"
+    relationship: other
+    note: "The broader 0.2.0 development of the same project includes these two results and three additional Comparator targets. Only the original fixed-cut pair is selected here."
   - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md"
     relationship: independent
     note: "Upstream scope reference. This library imports no OAI modules."
@@ -68,7 +77,8 @@ status:
     The compared results concern simultaneous rank defects and diagonal labels
     with nonzero coefficients. The library also treats exact ranks of repeated
     blocks, scalar extension, network certificates, positive-radius prices,
-    degree-normalized binary size and radial rectangles. It does not construct a full spectral system, prove
+    degree-normalized binary size and radial rectangles. It does not construct
+    a full spectral system, prove
     asymptotic transfer, treat a Frobenius-norm error or construct limit probes.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -89,10 +99,10 @@ automation:
       tool_setup: "Lean 4.36.0, Mathlib, Lake, source inspection and local kernel checks on Windows."
       prompting_notes: "A human specified the priority, isolation boundaries, references and verification requirements. The agent selected the finite comparison and wrote the formal proofs and tests."
       cost:
-        wall_time: "One interactive session. No time-based equivalence claimed."
+        wall_time: "Interactive development and preparation of the focused submission. Duration was not tracked."
         spend_usd: "not tracked"
         hardware: "Local Windows host and hosted model inference"
-  notes: "Haozun Huang specified the direction and is the responsible maintainer. OpenAI Codex generated the Lean development and ran local verification."
+  notes: "Haozun Huang specified the direction and is the responsible maintainer. OpenAI Codex generated the Lean development, tests and documentation, ran local verification and prepared the focused submission."
 
 fidelity:
   divergences: >-
@@ -107,7 +117,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "Automated formal and source checks only. No independent human review or Palomar decision is claimed."
+  notes: "Automated formal and source checks. The broader 0.2.0 submission received a separate automated review. No independent human review is claimed for this submission."
 
 alignment:
   namespace: "ATG"
@@ -121,4 +131,4 @@ alignment:
       lean: "ATG.sharedCapacity"
       module: "Solution"
       status: "adapted"
-      note: "Exact determinant for a weighted diagonal with through-dimension bounds."
+      note: "Exact determinant for a weighted diagonal with a bound on each local factorization dimension."

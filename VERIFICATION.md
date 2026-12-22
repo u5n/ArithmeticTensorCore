@@ -1,8 +1,8 @@
 # Verification record
 
-Checks ran on Windows with Lean 4.36.0 on 21 December 2026 UTC. The logs retain the commands, output, exit statuses, times and measured peak job memory for the recorded Lean runs. All times in the logs are UTC. The verified unit is this directory as an independent Lake project. No external submission was made.
+The [0.1.0 proof base](https://github.com/u5n/ArithmeticTensorCore/tree/79eb2a767e3632ae0081e6d6879387eeb642e39c) and this branch have identical Lean sources, Lake configuration, manifest, toolchain and Comparator configuration. The original Windows logs below cover those files as checked with Lean 4.36.0 on 21 December 2026 UTC. The historical metadata log refers to the original release. This branch updates the informal account, provenance, verification workflow and checksums. Its [full mechanical preflight](https://github.com/u5n/ArithmeticTensorCore/actions/workflows/palomar-preflight.yml?query=branch%3Apalomar%2Ffixed-cut) runs separately on the submitted commit.
 
-## Results
+## Original verification results
 
 | Check | Outcome | Evidence |
 |---|---|---|
@@ -45,6 +45,4 @@ The compared Solution imports `ArithmeticTensorCore.Transfer`, whose project dep
 
 The [policy snapshot](https://github.com/PalomarRegistry/PalomarPolicy/blob/e82841006f41e7f9d7504869134b7989e3a73d07/CONTRIBUTING.md) was checked against the closing response. The [minimum Lean version](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/toolchains.json) was v4.35.0-rc2. The pinned v4.36.0 matches Mathlib. It is above the minimum and outside the [guaranteed Verso repair window](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/verso-toolchains.json) recorded at the time. Rendering is therefore best effort. The [v0.4 schema](https://github.com/mathlib-initiative/formalization.yaml/blob/main/schema/v0.4.schema.json) and Palomar classification tables were used for the local checks.
 
-Haozun Huang supplied the final author, maintainer and ORCID information. The attributed release retains the original proof files and logs. The refreshed metadata check also verifies the citation and the manually dispatched preflight configuration.
-
-[SHA256SUMS](SHA256SUMS) covers the submitted-source candidate, documentation and logs, excluding the checksum file itself. To verify a clean extraction, run `sha256sum -c SHA256SUMS` in the package root. The downloadable package omits the build cache, private working files, downloaded papers and temporary consumer project. Its checksums correspond to the recorded bytes before any future edits to the metadata.
+[SHA256SUMS](SHA256SUMS) covers this branch's source, documentation and logs, excluding the checksum file itself. Run `sha256sum -c SHA256SUMS` in the package root.
